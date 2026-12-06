@@ -18,7 +18,7 @@ import numpy as np
 class InvalidShapeError(Exception):
     pass
 
-def reshape_array(arr):
+def reshape_array(arr: np.array):
     """
     Reshape a 1D NumPy array to dimensions (5, 2, X) and return the reshaped array 
     and the size of the third dimension.
@@ -34,9 +34,15 @@ def reshape_array(arr):
     Raises:
         InvalidShapeError: If the array size is not compatible with the desired shape.
     """
-
+    if len(arr)%10!=0:
+        raise InvalidShapeError() 
     # Your code here!
-    pass
+
+    dim = len(arr)//10
+    reshaped = np.reshape(arr,(5,2,dim))
+
+    return reshaped, dim
+
 
 if __name__ == "__main__":
     # Example usage
