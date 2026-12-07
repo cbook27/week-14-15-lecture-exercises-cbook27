@@ -29,8 +29,8 @@ def apply_method(df):
     
     # use the apply method to round all values.
     # apply the built-in round function.
-    
-    rounded_df = df.apply(lambda x: x.round())  # your code here
+
+    rounded_df = df.apply(lambda x: round(x) if type(x) != str else x)  # your code here
     
     return rounded_df
 
