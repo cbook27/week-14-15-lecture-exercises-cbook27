@@ -27,9 +27,17 @@ def create_dual_plots(df):
     tuple
         (fig, (ax1, ax2)) matplotlib figure and axes objects
     """
-    
+    fig, (ax1, ax2) = plt.subplots(1,2)
+
+    ax1.plot(df.index,df['expt'])
+    ax1.set_ylabel('Experimental')
+    ax1.set_xlabel('Index')
+
+    ax2.plot(df.index,df['calc'])
+    ax2.set_ylabel('Calculated')
+    ax2.set_xlabel('Index')
     # Your code here
-    pass
+    return fig, (ax1, ax2)
 
 if __name__ == "__main__":
     df = pd.read_csv("SAMPL.csv")

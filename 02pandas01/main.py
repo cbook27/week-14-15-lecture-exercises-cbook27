@@ -18,7 +18,8 @@ exercise_dir = os.path.dirname(__file__)
 csv_filepath = os.path.join(exercise_dir, "SAMPL.csv")
 
 # load the data
-df = None  # your code here - you need to use the csv_filepath variable for the test to pass
+df = pd.read_csv(csv_filepath)  # your code here - you need to use the csv_filepath variable for the test to pass
 
 # calculate mean experimental value
-expt_mean = None  # your code here
+expt_mean = df['expt'].mean()  # your code here
+

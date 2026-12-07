@@ -11,6 +11,7 @@ import os
 
 import pandas as pd
 import timeit
+import numbers
 
 # Method 1: Using a pandas dataframe method
 def round_method(df):
@@ -19,7 +20,7 @@ def round_method(df):
     # Your line of code should be df.SOMETHING() 
     # where SOMETHING is a pandas method that performs the operation.
     
-    rounded_df = None  # your code here
+    rounded_df = df.round()  # your code here
     
     return rounded_df
 
@@ -29,14 +30,15 @@ def apply_method(df):
     # use the apply method to round all values.
     # apply the built-in round function.
     
-    rounded_df = None  # your code here
-
+    rounded_df = df.apply(lambda x: x.round())  # your code here
+    
     return rounded_df
 
 if __name__ == "__main__":
 
     # load the data
     df = pd.read_csv("SAMPL.csv")
+
 
     # Time both methods
     round_time = timeit.timeit(lambda: round_method(df), number=1000)

@@ -9,6 +9,7 @@ Label your x and y axes with 'Experimental' and 'Calculated' respectively.
 
 import matplotlib.pyplot as plt
 import pandas as pd
+import numpy as np
 
 # write this function
 def create_scatter_plot(df):
@@ -25,9 +26,13 @@ def create_scatter_plot(df):
    tuple
        (fig, ax) matplotlib figure and axes objects
    """
-   
+   fig, ax = plt.subplots() 
+   plt.scatter(df.expt,df.calc)
+
+   ax.set_xlabel('Experimental')
+   ax.set_ylabel('Calculated')
    # Your code here
-   pass
+   return fig, ax
 
 if __name__ == "__main__":
    df = pd.read_csv("SAMPL.csv")

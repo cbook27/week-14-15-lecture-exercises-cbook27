@@ -29,9 +29,11 @@ def find_carbon_extremes(df):
         (compound with most carbons, compound with least carbons)
         In case of ties, returns the compound that comes first alphabetically by iupac name
     """
-    
+    carbons = df['smiles'].str.count(r"c|C")
+    cmax = carbons.argmax() 
+    cmin = carbons.argmin()
     # Your code here
-    pass
+    return df['iupac'].iloc[cmax], df['iupac'].iloc[cmin]
 
 if __name__ == "__main__":
     df = pd.read_csv("SAMPL.csv")

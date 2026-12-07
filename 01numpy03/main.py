@@ -51,9 +51,15 @@ def add_to_rows(matrix, row_values):
         If length of row_values does not match number of rows in matrix
     """
     
-    # Your code here!
-    pass
-    
+    if len(row_values) != matrix.shape[0]:
+        raise InvalidDimensionError()
+
+    result = np.zeros(matrix.shape,dtype=np.int32)
+    for i in range(len(row_values)):
+        result[i] = matrix[i] + row_values[i]
+
+    return result
+
 if __name__ == "__main__":
     # Example usage
     matrix = np.array([[1, 2, 3], 
